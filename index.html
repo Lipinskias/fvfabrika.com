@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>FVF — Фасадно-витражная фабрика | Проектирование, производство и монтаж по Беларуси</title>
-  <meta name="description" content="FVF — Фасадно-витражная фабрика в г. Горки (Могилёвская область). Внешнее и внутреннее остекление, входные группы, козырьки, конструкции из ПВХ и стекла, изделия из нержавеющей стали, автоматизированные системы, заборы и ворота по всей Беларуси." />
+  <meta name="description" content="FVF — Фасадно-витражная фабрика (г. Горки, ул. Советская, 90). Внешнее и внутреннее остекление, входные группы, козырьки, конструкции из ПВХ и стекла, изделия из нержавеющей стали, автоматизированные системы, заборы и ворота по всей Беларуси." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
@@ -68,7 +68,7 @@
       left: 0;
       width: 100%;
       z-index: 1000;
-      background: rgba(15, 19, 24, 0.85);
+      background: rgba(15, 19, 24, 0.88);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--glass-border);
@@ -78,14 +78,14 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 76px;
-      gap: 20px;
+      height: 78px;
+      gap: 18px;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
     }
 
     .brand-badge {
@@ -110,25 +110,25 @@
     }
 
     .brand-title {
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 700;
       letter-spacing: 0.02em;
       color: var(--text-main);
     }
 
     .brand-sub {
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       color: var(--accent-cyan);
     }
 
     nav.desktop-nav {
       display: flex;
       align-items: center;
-      gap: 28px;
+      gap: 24px;
     }
 
     .nav-link {
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 500;
       color: var(--steel-light);
       transition: var(--transition);
@@ -167,7 +167,7 @@
       top: 100%;
       left: -20px;
       width: 320px;
-      background: rgba(22, 28, 36, 0.96);
+      background: rgba(22, 28, 36, 0.97);
       backdrop-filter: blur(20px);
       border: 1px solid var(--glass-border);
       border-radius: var(--radius);
@@ -211,7 +211,7 @@
       display: none;
     }
 
-    @media (min-width: 1080px) {
+    @media (min-width: 1120px) {
       .header-contact {
         display: block;
       }
@@ -219,14 +219,15 @@
 
     .header-contact a {
       display: block;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 600;
       color: var(--text-main);
+      line-height: 1.35;
+      transition: var(--transition);
     }
 
-    .header-contact span {
-      font-size: 0.74rem;
-      color: var(--text-muted);
+    .header-contact a:hover {
+      color: var(--accent-cyan);
     }
 
     .btn {
@@ -277,7 +278,7 @@
       cursor: pointer;
     }
 
-    @media (max-width: 900px) {
+    @media (max-width: 960px) {
       nav.desktop-nav {
         display: none;
       }
@@ -291,6 +292,8 @@
       background: var(--bg-graphite);
       border-bottom: 1px solid var(--glass-border);
       padding: 20px 24px 28px;
+      max-height: 85vh;
+      overflow-y: auto;
     }
 
     .mobile-menu.open {
@@ -455,7 +458,7 @@
     }
 
     .section-header {
-      margin-bottom: 48px;
+      margin-bottom: 44px;
     }
 
     .section-label {
@@ -564,6 +567,170 @@
       color: #081018;
     }
 
+    /* Portfolio / Projects */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 32px;
+    }
+
+    .filter-btn {
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(31, 39, 51, 0.7);
+      border: 1px solid var(--glass-border);
+      color: var(--steel-light);
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .filter-btn:hover, .filter-btn.active {
+      background: rgba(6, 182, 212, 0.18);
+      border-color: var(--accent-cyan);
+      color: var(--accent-cyan);
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 26px;
+    }
+
+    .project-card {
+      background: var(--bg-steel);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: var(--transition);
+    }
+
+    .project-card.hidden {
+      display: none;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(6, 182, 212, 0.45);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.45);
+    }
+
+    .project-img-wrap {
+      position: relative;
+      height: 220px;
+      background: #11161d;
+      overflow: hidden;
+      cursor: zoom-in;
+    }
+
+    .project-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+      display: block;
+    }
+
+    .project-card:hover .project-img-wrap img {
+      transform: scale(1.04);
+    }
+
+    .project-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: rgba(15, 19, 24, 0.82);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(6, 182, 212, 0.4);
+      color: var(--accent-cyan);
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .project-body {
+      padding: 22px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .project-body h3 {
+      font-size: 1.08rem;
+      margin-bottom: 8px;
+      color: #fff;
+    }
+
+    .project-meta {
+      font-size: 0.8rem;
+      color: var(--accent-cyan);
+      margin-bottom: 10px;
+    }
+
+    .project-body p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .project-review {
+      padding: 12px 14px;
+      background: rgba(15, 19, 24, 0.55);
+      border-left: 2px solid var(--accent-cyan);
+      border-radius: 0 8px 8px 0;
+      font-size: 0.83rem;
+      color: var(--steel-light);
+      font-style: italic;
+    }
+
+    .project-review span {
+      display: block;
+      margin-top: 6px;
+      font-style: normal;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 11, 15, 0.92);
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 92vw;
+      max-height: 84vh;
+      border-radius: 12px;
+      border: 1px solid var(--glass-border);
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 22px;
+      right: 28px;
+      font-size: 2rem;
+      color: #fff;
+      cursor: pointer;
+      background: none;
+      border: none;
+    }
+
     /* Advantages & Workflow */
     .bg-graphite-section {
       background-color: var(--bg-graphite);
@@ -624,12 +791,12 @@
     }
 
     .contact-item {
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
 
     .contact-item span {
       display: block;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       text-transform: uppercase;
       letter-spacing: 0.08em;
       color: var(--text-muted);
@@ -637,13 +804,38 @@
     }
 
     .contact-item strong, .contact-item a {
-      font-size: 1.1rem;
+      font-size: 1.06rem;
       color: #fff;
       font-weight: 600;
+      display: block;
+      line-height: 1.45;
     }
 
     .contact-item a:hover {
       color: var(--accent-cyan);
+    }
+
+    .messenger-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .msg-pill {
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      background: rgba(6, 182, 212, 0.14);
+      border: 1px solid rgba(6, 182, 212, 0.35);
+      color: var(--accent-cyan);
+      transition: var(--transition);
+    }
+
+    .msg-pill:hover {
+      background: var(--accent-cyan);
+      color: #081018;
     }
 
     .form-group {
@@ -713,7 +905,7 @@
         <span class="brand-badge">FVF</span>
         <div class="brand-text">
           <span class="brand-title">Фасадно-витражная фабрика</span>
-          <span class="brand-sub">Проектирование • Производство • Монтаж</span>
+          <span class="brand-sub">г. Горки • Работаем по всей Беларуси</span>
         </div>
       </a>
 
@@ -737,14 +929,15 @@
           </div>
         </div>
 
+        <a href="#projects" class="nav-link">Наши работы</a>
         <a href="#workflow" class="nav-link">Этапы работы</a>
         <a href="#contacts" class="nav-link">Контакты</a>
       </nav>
 
       <div class="header-actions">
         <div class="header-contact">
-          <a href="mailto:fvfabrika@gmail.com">fvfabrika@gmail.com</a>
-          <span>г. Горки • Работаем по всей Беларуси</span>
+          <a href="tel:+375445308666">+375 (44) 530-86-66</a>
+          <a href="tel:+375336550947">+375 (33) 655-09-47</a>
         </div>
         <a href="#contacts" class="btn btn-primary">Расчёт проекта</a>
         <button class="burger" id="burgerBtn" aria-label="Меню">☰</button>
@@ -763,6 +956,7 @@
       <a href="#service-6" class="mobile-sub" onclick="closeMenu()">— Конструкции из стекла</a>
       <a href="#service-7" class="mobile-sub" onclick="closeMenu()">— Изделия из нержавеющей стали</a>
       <a href="#service-8" class="mobile-sub" onclick="closeMenu()">— Автоматизированные системы, заборы и ворота</a>
+      <a href="#projects" onclick="closeMenu()">Наши работы и отзывы</a>
       <a href="#workflow" onclick="closeMenu()">Этапы работы</a>
       <a href="#contacts" onclick="closeMenu()">Контакты</a>
     </div>
@@ -772,14 +966,14 @@
   <section class="hero" id="top">
     <div class="container hero-grid">
       <div>
-        <div class="hero-tag">г. Горки, Могилёвская область • Выезд и монтаж по всей РБ</div>
+        <div class="hero-tag">г. Горки, ул. Советская, 90 • Монтаж по всей Беларуси</div>
         <h1><span>FVF — Фасадно-витражная фабрика</span> полного цикла</h1>
         <p>
           Проектируем, изготавливаем и монтируем светопрозрачные фасады, витражи, входные группы, конструкции из стекла, ПВХ и нержавеющей стали, а также автоматизированные ворота и ограждения для коммерческих и частных объектов по всей Беларуси.
         </p>
         <div class="hero-buttons">
           <a href="#contacts" class="btn btn-primary">Заказать расчёт стоимости</a>
-          <a href="#services" class="btn btn-glass">Смотреть все направления</a>
+          <a href="#projects" class="btn btn-glass">Примеры наших работ</a>
         </div>
         <div class="hero-stats">
           <div class="stat-item">
@@ -810,7 +1004,7 @@
           </li>
           <li>
             <span class="spec-dot"></span>
-            <div><strong>Современные материалы</strong> — архитектурное закалённое стекло, триплекс, алюминиевые и ПВХ-системы, нержавеющая сталь AISI.</div>
+            <div><strong>Современные материалы</strong> — архитектурное закалённое стекло, триплекс, алюминиевые и ПВХ-системы, нержавеющая сталь.</div>
           </li>
           <li>
             <span class="spec-dot"></span>
@@ -831,7 +1025,6 @@
       </div>
 
       <div class="services-grid">
-        <!-- 1 -->
         <div class="service-card" id="service-1">
           <div>
             <span class="service-num">01 / ФАСАДЫ</span>
@@ -846,7 +1039,6 @@
           <button class="service-btn" onclick="selectService('Внешнее остекление')">Рассчитать стоимость →</button>
         </div>
 
-        <!-- 2 -->
         <div class="service-card" id="service-2">
           <div>
             <span class="service-num">02 / ВХОД</span>
@@ -861,7 +1053,6 @@
           <button class="service-btn" onclick="selectService('Входные группы')">Рассчитать стоимость →</button>
         </div>
 
-        <!-- 3 -->
         <div class="service-card" id="service-3">
           <div>
             <span class="service-num">03 / ЗАЩИТА</span>
@@ -876,7 +1067,6 @@
           <button class="service-btn" onclick="selectService('Козырьки и навесы')">Рассчитать стоимость →</button>
         </div>
 
-        <!-- 4 -->
         <div class="service-card" id="service-4">
           <div>
             <span class="service-num">04 / ПВХ-СИСТЕМЫ</span>
@@ -891,7 +1081,6 @@
           <button class="service-btn" onclick="selectService('Конструкции из ПВХ профиля')">Рассчитать стоимость →</button>
         </div>
 
-        <!-- 5 -->
         <div class="service-card" id="service-5">
           <div>
             <span class="service-num">05 / ИНТЕРЬЕР</span>
@@ -906,7 +1095,6 @@
           <button class="service-btn" onclick="selectService('Внутреннее остекление')">Рассчитать стоимость →</button>
         </div>
 
-        <!-- 6 -->
         <div class="service-card" id="service-6">
           <div>
             <span class="service-num">06 / СТЕКЛО</span>
@@ -921,7 +1109,6 @@
           <button class="service-btn" onclick="selectService('Конструкции из стекла')">Рассчитать стоимость →</button>
         </div>
 
-        <!-- 7 -->
         <div class="service-card" id="service-7">
           <div>
             <span class="service-num">07 / НЕРЖАВЕЙКА</span>
@@ -936,7 +1123,6 @@
           <button class="service-btn" onclick="selectService('Изделия из нержавеющей стали')">Рассчитать стоимость →</button>
         </div>
 
-        <!-- 8 -->
         <div class="service-card" id="service-8">
           <div>
             <span class="service-num">08 / АВТОМАТИКА И ПЕРИМЕТР</span>
@@ -954,8 +1140,143 @@
     </div>
   </section>
 
+  <!-- Projects & Reviews -->
+  <section class="bg-graphite-section" id="projects">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Портфолио и отзывы заказчиков</span>
+        <h2>Примеры наших работ</h2>
+        <p>Реализованные проекты по остеклению, входным группам, металлоконструкциям и автоматизации объектов. Нажмите на фото, чтобы рассмотреть детали.</p>
+      </div>
+
+      <div class="filter-bar">
+        <button class="filter-btn active" onclick="filterProjects('all', this)">Все работы</button>
+        <button class="filter-btn" onclick="filterProjects('facade', this)">Фасады и витражи</button>
+        <button class="filter-btn" onclick="filterProjects('entrance', this)">Входные группы и козырьки</button>
+        <button class="filter-btn" onclick="filterProjects('glass-steel', this)">Стекло и нержавейка</button>
+        <button class="filter-btn" onclick="filterProjects('gates', this)">Ворота и автоматика</button>
+      </div>
+
+      <div class="projects-grid">
+        <!-- Project 1 -->
+        <div class="project-card" data-cat="facade">
+          <div class="project-img-wrap" onclick="openLightbox(this)">
+            <span class="project-badge">Внешнее остекление</span>
+            <img src="images/work-1.jpg" alt="Витражное остекление торгового объекта" onerror="setPlaceholder(this, 'ВИТРАЖНЫЙ ФАСАД • СТОЕЧНО-РИГЕЛЬНАЯ СИСТЕМА')" />
+          </div>
+          <div class="project-body">
+            <div>
+              <h3>Витражное остекление коммерческого здания</h3>
+              <div class="project-meta">Могилёвская область • Алюминиевый профиль + мультифункциональный стеклопакет</div>
+              <p>Изготовление и монтаж тёплого стоечно-ригельного витража с интегрированными входными дверями и тонировкой в массе.</p>
+            </div>
+            <div class="project-review">
+              «Сделали точный расчёт, изготовили и смонтировали витраж строго в оговорённые сроки. В помещении тепло и тихо.»
+              <span>— Представитель заказчика, коммерческий объект</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 2 -->
+        <div class="project-card" data-cat="entrance">
+          <div class="project-img-wrap" onclick="openLightbox(this)">
+            <span class="project-badge">Входные группы и козырьки</span>
+            <img src="images/work-2.jpg" alt="Входная группа со стеклянным козырьком" onerror="setPlaceholder(this, 'ВХОДНАЯ ГРУППА И КОЗЫРЁК НА ВАНТАХ')" />
+          </div>
+          <div class="project-body">
+            <div>
+              <h3>Тёплый тамбур и стеклянный козырёк на вантах</h3>
+              <div class="project-meta">г. Минск • Закалённый триплекс 8+8 мм + нержавеющая фурнитура</div>
+              <p>Проектирование и монтаж входной группы для административного здания с подвесным козырьком из безопасного триплекса.</p>
+            </div>
+            <div class="project-review">
+              «Отличное качество узлов и фурнитуры. Входная группа смотрится современно и выдерживает плотный поток посетителей.»
+              <span>— Администрация бизнес-объекта</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 3 -->
+        <div class="project-card" data-cat="glass-steel">
+          <div class="project-img-wrap" onclick="openLightbox(this)">
+            <span class="project-badge">Стекло и нержавейка</span>
+            <img src="images/work-3.jpg" alt="Ограждения из стекла и нержавеющей стали" onerror="setPlaceholder(this, 'ОГРАЖДЕНИЯ ИЗ СТЕКЛА И НЕРЖАВЕЮЩЕЙ СТАЛИ')" />
+          </div>
+          <div class="project-body">
+            <div>
+              <h3>Лестничные ограждения и поручни из нержавейки</h3>
+              <div class="project-meta">г. Горки • Шлифованная нержавеющая сталь + закалённое стекло</div>
+              <p>Изготовление и установка перил, поручней и цельностеклянных ограждений лестничных маршей и балкона.</p>
+            </div>
+            <div class="project-review">
+              «Аккуратные сварные швы, идеальная полировка и жёсткая фиксация стекла. Никакого люфта, всё выполнено на совесть.»
+              <span>— Частный заказчик, коттедж</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 4 -->
+        <div class="project-card" data-cat="facade">
+          <div class="project-img-wrap" onclick="openLightbox(this)">
+            <span class="project-badge">Конструкции из ПВХ</span>
+            <img src="images/work-4.jpg" alt="Панорамные окна и порталы ПВХ" onerror="setPlaceholder(this, 'ПАНОРАМНЫЕ КОНСТРУКЦИИ ИЗ ПВХ ПРОФИЛЯ')" />
+          </div>
+          <div class="project-body">
+            <div>
+              <h3>Панорамное остекление коттеджа из ПВХ профиля</h3>
+              <div class="project-meta">Витебская область • Профиль 70+ мм, ламинация «Антрацит»</div>
+              <p>Комплексное остекление загородного дома: энергосберегающие окна, раздвижной террасный портал и входная дверь.</p>
+            </div>
+            <div class="project-review">
+              «Ребята приехали на замер, подсказали по фурнитуре и теплопакетам. Монтаж выполнили аккуратно за два дня.»
+              <span>— Сергей В., владелец дома</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 5 -->
+        <div class="project-card" data-cat="glass-steel">
+          <div class="project-img-wrap" onclick="openLightbox(this)">
+            <span class="project-badge">Внутреннее остекление</span>
+            <img src="images/work-5.jpg" alt="Офисные стеклянные перегородки" onerror="setPlaceholder(this, 'ОФИСНЫЕ ПЕРЕГОРОДКИ И ВНУТРЕННЕЕ ОСТЕКЛЕНИЕ')" />
+          </div>
+          <div class="project-body">
+            <div>
+              <h3>Стеклянные перегородки для офисного пространства</h3>
+              <div class="project-meta">г. Могилёв • Закалённое стекло 10 мм + профиль графит</div>
+              <p>Зонирование переговорных комнат и рабочих кабинетов с установкой цельностеклянных дверей с доводчиками.</p>
+            </div>
+            <div class="project-review">
+              «Офис стал светлым и визуально просторным, при этом в переговорных отличная звукоизоляция.»
+              <span>— Руководитель компании</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 6 -->
+        <div class="project-card" data-cat="gates">
+          <div class="project-img-wrap" onclick="openLightbox(this)">
+            <span class="project-badge">Ворота, заборы и автоматика</span>
+            <img src="images/work-6.jpg" alt="Откатные ворота и забор с автоматикой" onerror="setPlaceholder(this, 'АВТОМАТИЧЕСКИЕ ВОРОТА И ОГРАЖДЕНИЕ')" />
+          </div>
+          <div class="project-body">
+            <div>
+              <h3>Откатные ворота с автоматикой и секционный забор</h3>
+              <div class="project-meta">Могилёвская область • Порошковая покраска RAL 7024 + электропривод</div>
+              <p>Изготовление и монтаж въездной группы под ключ: откатные ворота, калитка, заборные секции и настройка дистанционного управления.</p>
+            </div>
+            <div class="project-review">
+              «Ворота ходят плавно и бесшумно, автоматика работает чётко в любую погоду. Благодарим за комплексный подход!»
+              <span>— Александр К., частный объект</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Workflow -->
-  <section class="bg-graphite-section" id="workflow">
+  <section id="workflow">
     <div class="container">
       <div class="section-header">
         <span class="section-label">Порядок работы</span>
@@ -977,7 +1298,7 @@
         <div class="step-card">
           <div class="step-number">03</div>
           <h3>Производство на фабрике</h3>
-          <p>Изготавливаем конструкции на производстве в г. Горки с проверкой узлов, геометрии и комплектации.</p>
+          <p>Изготавливаем конструкции на производстве в г. Горки (ул. Советская, 90) с проверкой узлов и геометрии.</p>
         </div>
         <div class="step-card">
           <div class="step-number">04</div>
@@ -989,12 +1310,12 @@
   </section>
 
   <!-- Contacts -->
-  <section id="contacts">
+  <section class="bg-graphite-section" id="contacts">
     <div class="container">
       <div class="section-header">
         <span class="section-label">Связь с фабрикой</span>
         <h2>Обсудить проект или запросить расчёт</h2>
-        <p>Пришлите параметры объекта или проектную документацию — подготовим коммерческое предложение и подберём решение под ваш бюджет.</p>
+        <p>Позвоните нам, напишите в мессенджер или отправьте проектную документацию на почту — подготовим расчёт и подберём оптимальное решение.</p>
       </div>
 
       <div class="contact-grid">
@@ -1005,19 +1326,26 @@
           </div>
           <div class="contact-item">
             <span>Адрес производства и офиса</span>
-            <strong>Республика Беларусь, Могилёвская обл., г. Горки</strong>
+            <a href="https://yandex.by/maps/?text=Беларусь, Могилёвская область, Горки, Советская улица, 90" target="_blank" rel="noopener">
+              Республика Беларусь, Могилёвская обл., г. Горки, ул. Советская, д. 90 ↗
+            </a>
           </div>
           <div class="contact-item">
             <span>География работы</span>
-            <strong>Выезд, доставка и монтаж по всей Беларуси</strong>
+            <strong>Выезд на замер, доставка и монтаж по всей Беларуси</strong>
           </div>
           <div class="contact-item">
-            <span>Электронная почта для ТЗ и чертежей</span>
-            <a href="mailto:fvfabrika@gmail.com">fvfabrika@gmail.com</a>
+            <span>Телефоны отдела расчётов</span>
+            <a href="tel:+375445308666">+375 (44) 530-86-66 (A1)</a>
+            <a href="tel:+375336550947">+375 (33) 655-09-47 (МТС)</a>
+            <div class="messenger-row">
+              <a href="viber://chat?number=%2B375445308666" class="msg-pill">Написать в Viber</a>
+              <a href="https://t.me/+375445308666" target="_blank" rel="noopener" class="msg-pill">Написать в Telegram</a>
+            </div>
           </div>
           <div class="contact-item" style="margin-bottom: 0;">
-            <span>Телефон отдела расчётов</span>
-            <a href="tel:+375290000000">+375 (29) 000-00-00</a>
+            <span>Электронная почта для ТЗ и чертежей</span>
+            <a href="mailto:fvfabrika@gmail.com">fvfabrika@gmail.com</a>
           </div>
         </div>
 
@@ -1064,10 +1392,20 @@
   <!-- Footer -->
   <footer>
     <div class="container footer-inner">
-      <div>© <span id="year"></span> <strong>FVF — Фасадно-витражная фабрика</strong>. г. Горки, Могилёвская область.</div>
-      <div>Работаем по всей Республике Беларусь • <a href="mailto:fvfabrika@gmail.com" style="color: var(--accent-cyan);">fvfabrika@gmail.com</a></div>
+      <div>© <span id="year"></span> <strong>FVF — Фасадно-витражная фабрика</strong>. г. Горки, ул. Советская, д. 90.</div>
+      <div>
+        <a href="tel:+375445308666" style="color: var(--steel-light);">+375 (44) 530-86-66</a> •
+        <a href="tel:+375336550947" style="color: var(--steel-light);">+375 (33) 655-09-47</a> •
+        <a href="mailto:fvfabrika@gmail.com" style="color: var(--accent-cyan);">fvfabrika@gmail.com</a>
+      </div>
     </div>
   </footer>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <button class="lightbox-close" aria-label="Закрыть">×</button>
+    <img id="lightboxImg" src="" alt="Увеличенное фото объекта" />
+  </div>
 
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
@@ -1087,6 +1425,56 @@
       const select = document.getElementById('serviceSelect');
       select.value = serviceName;
       document.getElementById('contacts').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function filterProjects(category, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      document.querySelectorAll('.project-card').forEach(card => {
+        if (category === 'all' || card.dataset.cat === category) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    }
+
+    function openLightbox(wrap) {
+      const img = wrap.querySelector('img');
+      if (!img) return;
+      document.getElementById('lightboxImg').src = img.src;
+      document.getElementById('lightbox').classList.add('open');
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+
+    function setPlaceholder(img, label) {
+      img.onerror = null;
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#161c24"/>
+            <stop offset="100%" stop-color="#0f1318"/>
+          </linearGradient>
+        </defs>
+        <rect width="800" height="500" fill="url(#g)"/>
+        <g stroke="#06b6d4" stroke-opacity="0.22" stroke-width="1">
+          <line x1="0" y1="125" x2="800" y2="125"/>
+          <line x1="0" y1="250" x2="800" y2="250"/>
+          <line x1="0" y1="375" x2="800" y2="375"/>
+          <line x1="200" y1="0" x2="200" y2="500"/>
+          <line x1="400" y1="0" x2="400" y2="500"/>
+          <line x1="600" y1="0" x2="600" y2="500"/>
+        </g>
+        <rect x="260" y="150" width="280" height="140" rx="12" fill="#06b6d4" fill-opacity="0.08" stroke="#06b6d4" stroke-opacity="0.45"/>
+        <text x="400" y="215" fill="#06b6d4" font-family="Montserrat, sans-serif" font-weight="800" font-size="28" text-anchor="middle" letter-spacing="4">FVF</text>
+        <text x="400" y="248" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="13" text-anchor="middle">${label}</text>
+        <text x="400" y="340" fill="#64748b" font-family="Inter, sans-serif" font-size="12" text-anchor="middle">Место для фото объекта (папка images/)</text>
+      </svg>`;
+      img.src = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
     }
 
     function handleFormSubmit(e) {
