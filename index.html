@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FVF — Фасадно-витражная фабрика | Проектирование, производство и монтаж по Беларуси</title>
+  <meta name="description" content="FVF — Фасадно-витражная фабрика в г. Горки (Могилёвская область). Внешнее и внутреннее остекление, входные группы, козырьки, конструкции из ПВХ и стекла, изделия из нержавеющей стали, автоматизированные системы, заборы и ворота по всей Беларуси." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #0f1318;
+      --bg-graphite: #161c24;
+      --bg-steel: #1f2733;
+      --glass-bg: rgba(31, 39, 51, 0.65);
+      --glass-border: rgba(148, 163, 184, 0.18);
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent-cyan: #06b6d4;
+      --accent-blue: #0ea5e9;
+      --accent-glow: rgba(6, 182, 212, 0.25);
+      --steel-light: #cbd5e1;
+      --radius: 14px;
+      --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(6, 182, 212, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 85% 35%, rgba(14, 165, 233, 0.07) 0%, transparent 45%);
+    }
+
+    h1, h2, h3, .brand-logo {
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header & Navigation */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(15, 19, 24, 0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--glass-border);
+    }
+
+    .nav-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 76px;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 12px;
+      background: linear-gradient(135deg, rgba(6, 182, 212, 0.2), rgba(14, 165, 233, 0.08));
+      border: 1px solid var(--accent-cyan);
+      border-radius: 8px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: 0.08em;
+      color: #fff;
+      box-shadow: 0 0 18px var(--accent-glow);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--text-main);
+    }
+
+    .brand-sub {
+      font-size: 0.75rem;
+      color: var(--accent-cyan);
+    }
+
+    nav.desktop-nav {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-link {
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--steel-light);
+      transition: var(--transition);
+      padding: 8px 0;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .nav-link:hover {
+      color: var(--accent-cyan);
+    }
+
+    /* Dropdown */
+    .dropdown {
+      position: relative;
+    }
+
+    .dropdown-toggle {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dropdown-toggle svg {
+      width: 14px;
+      height: 14px;
+      transition: transform 0.2s ease;
+    }
+
+    .dropdown:hover .dropdown-toggle svg {
+      transform: rotate(180deg);
+    }
+
+    .dropdown-menu {
+      position: absolute;
+      top: 100%;
+      left: -20px;
+      width: 320px;
+      background: rgba(22, 28, 36, 0.96);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius);
+      padding: 10px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.55);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px);
+      transition: var(--transition);
+    }
+
+    .dropdown:hover .dropdown-menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .dropdown-item {
+      display: block;
+      padding: 10px 14px;
+      font-size: 0.88rem;
+      color: var(--steel-light);
+      border-radius: 8px;
+      transition: var(--transition);
+    }
+
+    .dropdown-item:hover {
+      background: rgba(6, 182, 212, 0.14);
+      color: var(--accent-cyan);
+      padding-left: 18px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .header-contact {
+      text-align: right;
+      display: none;
+    }
+
+    @media (min-width: 1080px) {
+      .header-contact {
+        display: block;
+      }
+    }
+
+    .header-contact a {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .header-contact span {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      border: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue));
+      color: #081018;
+      box-shadow: 0 4px 20px var(--accent-glow);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(6, 182, 212, 0.4);
+    }
+
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-main);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(10px);
+    }
+
+    .btn-glass:hover {
+      border-color: var(--accent-cyan);
+      background: rgba(6, 182, 212, 0.1);
+    }
+
+    /* Mobile Burger */
+    .burger {
+      display: none;
+      background: transparent;
+      border: 1px solid var(--glass-border);
+      color: var(--text-main);
+      padding: 8px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    @media (max-width: 900px) {
+      nav.desktop-nav {
+        display: none;
+      }
+      .burger {
+        display: inline-flex;
+      }
+    }
+
+    .mobile-menu {
+      display: none;
+      background: var(--bg-graphite);
+      border-bottom: 1px solid var(--glass-border);
+      padding: 20px 24px 28px;
+    }
+
+    .mobile-menu.open {
+      display: block;
+    }
+
+    .mobile-menu a {
+      display: block;
+      padding: 10px 0;
+      color: var(--steel-light);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.08);
+      font-size: 0.95rem;
+    }
+
+    .mobile-menu .mobile-sub {
+      padding-left: 14px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 148px 0 96px;
+      position: relative;
+      border-bottom: 1px solid var(--glass-border);
+      background:
+        linear-gradient(180deg, rgba(15, 19, 24, 0.65) 0%, rgba(15, 19, 24, 0.95) 100%),
+        repeating-linear-gradient(90deg, rgba(148, 163, 184, 0.03) 0px, rgba(148, 163, 184, 0.03) 1px, transparent 1px, transparent 80px),
+        repeating-linear-gradient(0deg, rgba(148, 163, 184, 0.03) 0px, rgba(148, 163, 184, 0.03) 1px, transparent 1px, transparent 80px);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(6, 182, 212, 0.12);
+      border: 1px solid rgba(6, 182, 212, 0.35);
+      color: var(--accent-cyan);
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 3.25rem);
+      line-height: 1.15;
+      font-weight: 800;
+      margin-bottom: 20px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(135deg, #ffffff 30%, var(--accent-cyan) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      font-size: 1.08rem;
+      color: var(--text-muted);
+      max-width: 620px;
+      margin-bottom: 32px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 40px;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      padding-top: 28px;
+      border-top: 1px solid var(--glass-border);
+    }
+
+    .stat-item strong {
+      display: block;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.45rem;
+      color: var(--accent-cyan);
+    }
+
+    .stat-item span {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    /* Glass Blueprint Card on Hero */
+    .hero-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      padding: 32px;
+      position: relative;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 24px;
+      right: 24px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent-cyan), transparent);
+    }
+
+    .hero-card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 16px;
+      color: #fff;
+    }
+
+    .spec-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .spec-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 0.92rem;
+      color: var(--steel-light);
+    }
+
+    .spec-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-cyan);
+      margin-top: 8px;
+      flex-shrink: 0;
+      box-shadow: 0 0 10px var(--accent-cyan);
+    }
+
+    /* Sections */
+    section {
+      padding: 88px 0;
+    }
+
+    .section-header {
+      margin-bottom: 48px;
+    }
+
+    .section-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent-cyan);
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.7rem, 3vw, 2.4rem);
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      max-width: 680px;
+      font-size: 1rem;
+    }
+
+    /* Services Grid */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .service-card {
+      background: linear-gradient(160deg, rgba(31, 39, 51, 0.75), rgba(22, 28, 36, 0.85));
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(6, 182, 212, 0.5);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.4), 0 0 24px rgba(6, 182, 212, 0.12);
+    }
+
+    .service-num {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent-cyan);
+      margin-bottom: 14px;
+      display: inline-block;
+      padding: 4px 10px;
+      background: rgba(6, 182, 212, 0.1);
+      border-radius: 6px;
+    }
+
+    .service-card h3 {
+      font-size: 1.18rem;
+      margin-bottom: 12px;
+      color: #fff;
+    }
+
+    .service-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .service-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 22px;
+    }
+
+    .service-tags span {
+      font-size: 0.75rem;
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: rgba(15, 19, 24, 0.65);
+      color: var(--steel-light);
+      border: 1px solid rgba(148, 163, 184, 0.12);
+    }
+
+    .service-btn {
+      width: 100%;
+      padding: 10px 14px;
+      font-size: 0.85rem;
+      background: rgba(6, 182, 212, 0.12);
+      color: var(--accent-cyan);
+      border: 1px solid rgba(6, 182, 212, 0.3);
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .service-btn:hover {
+      background: var(--accent-cyan);
+      color: #081018;
+    }
+
+    /* Advantages & Workflow */
+    .bg-graphite-section {
+      background-color: var(--bg-graphite);
+      border-top: 1px solid var(--glass-border);
+      border-bottom: 1px solid var(--glass-border);
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+    }
+
+    .step-card {
+      background: var(--bg-steel);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius);
+      padding: 26px;
+    }
+
+    .step-number {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: rgba(6, 182, 212, 0.35);
+      margin-bottom: 10px;
+    }
+
+    .step-card h3 {
+      font-size: 1.08rem;
+      margin-bottom: 8px;
+    }
+
+    .step-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* Contact & Request Form */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .contact-card {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 18px;
+      padding: 32px;
+    }
+
+    .contact-item {
+      margin-bottom: 22px;
+    }
+
+    .contact-item span {
+      display: block;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .contact-item strong, .contact-item a {
+      font-size: 1.1rem;
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .contact-item a:hover {
+      color: var(--accent-cyan);
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--steel-light);
+      margin-bottom: 6px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 12px 14px;
+      background: rgba(15, 19, 24, 0.8);
+      border: 1px solid var(--glass-border);
+      border-radius: 10px;
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.95rem;
+      transition: var(--transition);
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--accent-cyan);
+      box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.15);
+    }
+
+    textarea.form-control {
+      min-height: 105px;
+      resize: vertical;
+    }
+
+    .form-note {
+      margin-top: 12px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* Footer */
+    footer {
+      padding: 36px 0;
+      border-top: 1px solid var(--glass-border);
+      background: #0b0e12;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="container nav-wrapper">
+      <a href="#top" class="brand">
+        <span class="brand-badge">FVF</span>
+        <div class="brand-text">
+          <span class="brand-title">Фасадно-витражная фабрика</span>
+          <span class="brand-sub">Проектирование • Производство • Монтаж</span>
+        </div>
+      </a>
+
+      <nav class="desktop-nav">
+        <a href="#top" class="nav-link">Главная</a>
+
+        <div class="dropdown">
+          <a href="#services" class="nav-link dropdown-toggle">
+            Услуги
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </a>
+          <div class="dropdown-menu">
+            <a href="#service-1" class="dropdown-item">Внешнее остекление</a>
+            <a href="#service-2" class="dropdown-item">Входные группы</a>
+            <a href="#service-3" class="dropdown-item">Козырьки и навесы</a>
+            <a href="#service-4" class="dropdown-item">Конструкции из ПВХ профиля</a>
+            <a href="#service-5" class="dropdown-item">Внутреннее остекление</a>
+            <a href="#service-6" class="dropdown-item">Конструкции из стекла</a>
+            <a href="#service-7" class="dropdown-item">Изделия из нержавеющей стали</a>
+            <a href="#service-8" class="dropdown-item">Автоматизированные системы, заборы и ворота</a>
+          </div>
+        </div>
+
+        <a href="#workflow" class="nav-link">Этапы работы</a>
+        <a href="#contacts" class="nav-link">Контакты</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="header-contact">
+          <a href="mailto:fvfabrika@gmail.com">fvfabrika@gmail.com</a>
+          <span>г. Горки • Работаем по всей Беларуси</span>
+        </div>
+        <a href="#contacts" class="btn btn-primary">Расчёт проекта</a>
+        <button class="burger" id="burgerBtn" aria-label="Меню">☰</button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#top" onclick="closeMenu()">Главная</a>
+      <a href="#services" onclick="closeMenu()"><strong>Услуги фабрики:</strong></a>
+      <a href="#service-1" class="mobile-sub" onclick="closeMenu()">— Внешнее остекление</a>
+      <a href="#service-2" class="mobile-sub" onclick="closeMenu()">— Входные группы</a>
+      <a href="#service-3" class="mobile-sub" onclick="closeMenu()">— Козырьки и навесы</a>
+      <a href="#service-4" class="mobile-sub" onclick="closeMenu()">— Конструкции из ПВХ профиля</a>
+      <a href="#service-5" class="mobile-sub" onclick="closeMenu()">— Внутреннее остекление</a>
+      <a href="#service-6" class="mobile-sub" onclick="closeMenu()">— Конструкции из стекла</a>
+      <a href="#service-7" class="mobile-sub" onclick="closeMenu()">— Изделия из нержавеющей стали</a>
+      <a href="#service-8" class="mobile-sub" onclick="closeMenu()">— Автоматизированные системы, заборы и ворота</a>
+      <a href="#workflow" onclick="closeMenu()">Этапы работы</a>
+      <a href="#contacts" onclick="closeMenu()">Контакты</a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="top">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-tag">г. Горки, Могилёвская область • Выезд и монтаж по всей РБ</div>
+        <h1><span>FVF — Фасадно-витражная фабрика</span> полного цикла</h1>
+        <p>
+          Проектируем, изготавливаем и монтируем светопрозрачные фасады, витражи, входные группы, конструкции из стекла, ПВХ и нержавеющей стали, а также автоматизированные ворота и ограждения для коммерческих и частных объектов по всей Беларуси.
+        </p>
+        <div class="hero-buttons">
+          <a href="#contacts" class="btn btn-primary">Заказать расчёт стоимости</a>
+          <a href="#services" class="btn btn-glass">Смотреть все направления</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <strong>8 направлений</strong>
+            <span>Комплексное оснащение объекта</span>
+          </div>
+          <div class="stat-item">
+            <strong>Вся Беларусь</strong>
+            <span>Доставка и монтаж в любой регион</span>
+          </div>
+          <div class="stat-item">
+            <strong>Под ключ</strong>
+            <span>От замера и чертежей до сдачи</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <h3>Инженерный подход FVF</h3>
+        <ul class="spec-list">
+          <li>
+            <span class="spec-dot"></span>
+            <div><strong>Собственная производственная база</strong> — контроль геометрии, сборки стеклопакетов и металлообработки.</div>
+          </li>
+          <li>
+            <span class="spec-dot"></span>
+            <div><strong>Работа по ТЗ и проектной документации</strong> — точный расчёт ветровых, снеговых и тепловых нагрузок.</div>
+          </li>
+          <li>
+            <span class="spec-dot"></span>
+            <div><strong>Современные материалы</strong> — архитектурное закалённое стекло, триплекс, алюминиевые и ПВХ-системы, нержавеющая сталь AISI.</div>
+          </li>
+          <li>
+            <span class="spec-dot"></span>
+            <div><strong>Для бизнеса и частных заказчиков</strong> — торговые центры, административные здания, производственные цеха, коттеджи.</div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Каталог продукции и услуг</span>
+        <h2>Направления работы фабрики FVF</h2>
+        <p>Выполняем как отдельные задачи по остеклению и металлоконструкциям, так и комплексную комплектацию строительных объектов под ключ.</p>
+      </div>
+
+      <div class="services-grid">
+        <!-- 1 -->
+        <div class="service-card" id="service-1">
+          <div>
+            <span class="service-num">01 / ФАСАДЫ</span>
+            <h3>Внешнее остекление</h3>
+            <p>Стоечно-ригельные и структурные фасады, витражное и панорамное остекление зданий, бизнес-центров, автосалонов и частных домов.</p>
+            <div class="service-tags">
+              <span>Витражи</span>
+              <span>Алюминиевый профиль</span>
+              <span>Энергосбережение</span>
+            </div>
+          </div>
+          <button class="service-btn" onclick="selectService('Внешнее остекление')">Рассчитать стоимость →</button>
+        </div>
+
+        <!-- 2 -->
+        <div class="service-card" id="service-2">
+          <div>
+            <span class="service-num">02 / ВХОД</span>
+            <h3>Входные группы</h3>
+            <p>Тёплые и холодные входные тамбуры, распашные и маятниковые двери, порталы для магазинов, офисов, административных и жилых зданий.</p>
+            <div class="service-tags">
+              <span>Тамбуры</span>
+              <span>Тёплый алюминий</span>
+              <span>Высокая проходимость</span>
+            </div>
+          </div>
+          <button class="service-btn" onclick="selectService('Входные группы')">Рассчитать стоимость →</button>
+        </div>
+
+        <!-- 3 -->
+        <div class="service-card" id="service-3">
+          <div>
+            <span class="service-num">03 / ЗАЩИТА</span>
+            <h3>Козырьки и навесы</h3>
+            <p>Стеклянные козырьки на вантах и спайдерах, навесы над входами, террасами и парковочными зонами на прочном металлокаркасе.</p>
+            <div class="service-tags">
+              <span>Триплекс</span>
+              <span>Вантовые системы</span>
+              <span>Металлокаркас</span>
+            </div>
+          </div>
+          <button class="service-btn" onclick="selectService('Козырьки и навесы')">Рассчитать стоимость →</button>
+        </div>
+
+        <!-- 4 -->
+        <div class="service-card" id="service-4">
+          <div>
+            <span class="service-num">04 / ПВХ-СИСТЕМЫ</span>
+            <h3>Конструкции из ПВХ профиля</h3>
+            <p>Энергоэффективные окна, балконные рамы, раздвижные порталы и нестандартные светопрозрачные конструкции из надёжных ПВХ-профилей.</p>
+            <div class="service-tags">
+              <span>Окна и двери ПВХ</span>
+              <span>Ламинация</span>
+              <span>Шумоизоляция</span>
+            </div>
+          </div>
+          <button class="service-btn" onclick="selectService('Конструкции из ПВХ профиля')">Рассчитать стоимость →</button>
+        </div>
+
+        <!-- 5 -->
+        <div class="service-card" id="service-5">
+          <div>
+            <span class="service-num">05 / ИНТЕРЬЕР</span>
+            <h3>Внутреннее остекление</h3>
+            <p>Офисные, торговые и межкомнатные перегородки: цельностеклянные и каркасные системы для зонирования пространства.</p>
+            <div class="service-tags">
+              <span>Офисные перегородки</span>
+              <span>Зонирование</span>
+              <span>Алюминий и стекло</span>
+            </div>
+          </div>
+          <button class="service-btn" onclick="selectService('Внутреннее остекление')">Рассчитать стоимость →</button>
+        </div>
+
+        <!-- 6 -->
+        <div class="service-card" id="service-6">
+          <div>
+            <span class="service-num">06 / СТЕКЛО</span>
+            <h3>Конструкции из стекла</h3>
+            <p>Стеклянные ограждения лестниц, балконов и атриумов, душевые перегородки и индивидуальные изделия из закалённого стекла и триплекса.</p>
+            <div class="service-tags">
+              <span>Закалённое стекло</span>
+              <span>Ограждения</span>
+              <span>Душевые кабины</span>
+            </div>
+          </div>
+          <button class="service-btn" onclick="selectService('Конструкции из стекла')">Рассчитать стоимость →</button>
+        </div>
+
+        <!-- 7 -->
+        <div class="service-card" id="service-7">
+          <div>
+            <span class="service-num">07 / НЕРЖАВЕЙКА</span>
+            <h3>Изделия из нержавеющей стали</h3>
+            <p>Перила, поручни, лестничные и балконные ограждения, пандусы, отбойники и архитектурные элементы из полированной и шлифованной стали.</p>
+            <div class="service-tags">
+              <span>Перила и поручни</span>
+              <span>Пандусы</span>
+              <span>Коррозионная стойкость</span>
+            </div>
+          </div>
+          <button class="service-btn" onclick="selectService('Изделия из нержавеющей стали')">Рассчитать стоимость →</button>
+        </div>
+
+        <!-- 8 -->
+        <div class="service-card" id="service-8">
+          <div>
+            <span class="service-num">08 / АВТОМАТИКА И ПЕРИМЕТР</span>
+            <h3>Автоматизированные системы, заборы и ворота</h3>
+            <p>Откатные и распашные ворота, современные секционные заборы и ограждения территорий, автоматика для ворот и раздвижных дверей.</p>
+            <div class="service-tags">
+              <span>Ворота и заборы</span>
+              <span>Электроприводы</span>
+              <span>Автоматические двери</span>
+            </div>
+          </div>
+          <button class="service-btn" onclick="selectService('Автоматизированные системы, заборы и ворота')">Рассчитать стоимость →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Workflow -->
+  <section class="bg-graphite-section" id="workflow">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Порядок работы</span>
+        <h2>Как мы реализуем ваш проект</h2>
+        <p>Прозрачный процесс от первого звонка или чертежа до сдачи готового объекта в любой точке Беларуси.</p>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-number">01</div>
+          <h3>Заявка и консультация</h3>
+          <p>Изучаем ваше ТЗ, эскизы или размеры проёмов, подбираем оптимальную систему профиля, стекла и фурнитуры.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">02</div>
+          <h3>Выезд на замер и расчёт</h3>
+          <p>Инженер выезжает на объект, выполняет точные замеры, после чего фиксируем смету и сроки изготовления.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">03</div>
+          <h3>Производство на фабрике</h3>
+          <p>Изготавливаем конструкции на производстве в г. Горки с проверкой узлов, геометрии и комплектации.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">04</div>
+          <h3>Доставка и монтаж по РБ</h3>
+          <p>Бережно доставляем конструкции специализированным транспортом и выполняем профессиональный монтаж с гарантией.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contacts -->
+  <section id="contacts">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Связь с фабрикой</span>
+        <h2>Обсудить проект или запросить расчёт</h2>
+        <p>Пришлите параметры объекта или проектную документацию — подготовим коммерческое предложение и подберём решение под ваш бюджет.</p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-card">
+          <div class="contact-item">
+            <span>Предприятие</span>
+            <strong>FVF — Фасадно-витражная фабрика</strong>
+          </div>
+          <div class="contact-item">
+            <span>Адрес производства и офиса</span>
+            <strong>Республика Беларусь, Могилёвская обл., г. Горки</strong>
+          </div>
+          <div class="contact-item">
+            <span>География работы</span>
+            <strong>Выезд, доставка и монтаж по всей Беларуси</strong>
+          </div>
+          <div class="contact-item">
+            <span>Электронная почта для ТЗ и чертежей</span>
+            <a href="mailto:fvfabrika@gmail.com">fvfabrika@gmail.com</a>
+          </div>
+          <div class="contact-item" style="margin-bottom: 0;">
+            <span>Телефон отдела расчётов</span>
+            <a href="tel:+375290000000">+375 (29) 000-00-00</a>
+          </div>
+        </div>
+
+        <div class="contact-card">
+          <form id="requestForm" onsubmit="handleFormSubmit(event)">
+            <div class="form-group">
+              <label for="clientName">Ваше имя или организация *</label>
+              <input type="text" id="clientName" class="form-control" placeholder="Например: Алексей / ООО «СтройИнвест»" required />
+            </div>
+
+            <div class="form-group">
+              <label for="clientPhone">Телефон или мессенджер (Viber / Telegram) *</label>
+              <input type="tel" id="clientPhone" class="form-control" placeholder="+375 (__) ___-__-__" required />
+            </div>
+
+            <div class="form-group">
+              <label for="serviceSelect">Направление</label>
+              <select id="serviceSelect" class="form-control">
+                <option value="Внешнее остекление">Внешнее остекление</option>
+                <option value="Входные группы">Входные группы</option>
+                <option value="Козырьки и навесы">Козырьки и навесы</option>
+                <option value="Конструкции из ПВХ профиля">Конструкции из ПВХ профиля</option>
+                <option value="Внутреннее остекление">Внутреннее остекление</option>
+                <option value="Конструкции из стекла">Конструкции из стекла</option>
+                <option value="Изделия из нержавеющей стали">Изделия из нержавеющей стали</option>
+                <option value="Автоматизированные системы, заборы и ворота">Автоматизированные системы, заборы и ворота</option>
+                <option value="Комплексный расчёт объекта">Комплексный расчёт объекта</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="clientMessage">Город объекта и краткое описание задачи</label>
+              <textarea id="clientMessage" class="form-control" placeholder="Укажите город, примерные размеры или пожелания по конструкциям..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%;">Отправить заявку на fvfabrika@gmail.com</button>
+            <p class="form-note" id="formStatus">После нажатия откроется почтовый клиент с готовым письмом на fvfabrika@gmail.com.</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-inner">
+      <div>© <span id="year"></span> <strong>FVF — Фасадно-витражная фабрика</strong>. г. Горки, Могилёвская область.</div>
+      <div>Работаем по всей Республике Беларусь • <a href="mailto:fvfabrika@gmail.com" style="color: var(--accent-cyan);">fvfabrika@gmail.com</a></div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const burgerBtn = document.getElementById('burgerBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    burgerBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('open');
+    });
+
+    function closeMenu() {
+      mobileMenu.classList.remove('open');
+    }
+
+    function selectService(serviceName) {
+      const select = document.getElementById('serviceSelect');
+      select.value = serviceName;
+      document.getElementById('contacts').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function handleFormSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('clientName').value.trim();
+      const phone = document.getElementById('clientPhone').value.trim();
+      const service = document.getElementById('serviceSelect').value;
+      const message = document.getElementById('clientMessage').value.trim();
+
+      const subject = encodeURIComponent(`Заявка с сайта FVF: ${service}`);
+      const body = encodeURIComponent(
+        `Имя / Компания: ${name}\n` +
+        `Телефон / Мессенджер: ${phone}\n` +
+        `Направление: ${service}\n` +
+        `Описание задачи:\n${message || 'Не указано'}`
+      );
+
+      document.getElementById('formStatus').textContent = 'Формируем письмо для отправки на fvfabrika@gmail.com...';
+      window.location.href = `mailto:fvfabrika@gmail.com?subject=${subject}&body=${body}`;
+    }
+  </script>
+</body>
+</html>
